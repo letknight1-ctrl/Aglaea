@@ -38,4 +38,57 @@ PLAYER_FILES = {
     "msi": "msi_26_player.csv",
 }
 
+CHAMP_FILES = {
+    "worlds_combined": "w_26_champions_combined_by_pos_csv",
+    "worlds_main": "w_26_champions_main.csv",
+    "worlds_play_in": "w_26_champions_play_in.csv",
+    "msi": "msi_26_champions.csv",
+}
+
+# Columns that store percentages 
+
+TEAM_PCT_COLS = {
+    "winrate",
+    "gold_spent_difference",
+    "first_blood_rate",
+    "first_tower_rate",
+    "first_to_three_towers_rate",
+    "rift_herald_rate",
+    "grub_control_rate",
+    "first_dragon_rate",
+    "dragon_control_rate",
+    "elder_dragon_rate",
+    "first_baron_rate",
+    "baron_control_rate",
+    "lane_control",
+    "jungle_control",
+}
+
+PLAYER_PCT_COLS = {
+    "winrate",
+    "counter_pickrate",
+    "kill_participation",
+    "team_kills_share",
+    "team_death_share",
+    "first_blood_rate",
+    "cs_post_15_share",
+    "damage_share",
+    "team_damage_post_15_share",
+    "gold_share"
+}
+
+CHAMP_PCT_COLS = {
+    "picks_rate",
+    "pick_rate_role",
+    "ban_rate",
+    "pick_ban_rate",
+    "winrate",
+    "counter_pickrate",
+    "kill_participation",
+    "death_share",
+    "first_blood_rate",
+    "cs_post_15_share"
+    "damage_share",
+    "gold_share"
+}
 
