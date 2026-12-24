@@ -92,3 +92,26 @@ CHAMP_PCT_COLS = {
     "gold_share"
 }
 
+#Formatting Types & Labels
+
+METRIC_META: dic[str, tuple[str,str]] = {
+
+    #General
+    "games_played": ("Game Played", "int"),
+    "wins": ("Wins", "int"),
+    "loses": ("Loses", "int"),
+    "winrate": ("Win Rate", "pct"),
+    "kills": ("Kills", "int"),
+    "deaths": ("Deaths", "int"),
+    "assists": ("Assists", "int"),
+    "kd": ("K/D Ratio", "f2"),
+    "kda": ("KDA", "f2"),
+    "first_blood_rate": ("First Blood %", "pct"),
+    "wards_per_minute": ("Wards / Min", "f2"),
+    "control_wards_per_minute": ("Control Wards / Min", "f2"),
+     "wards_cleared_per_minute": ("Wards Cleared / Min", "f2"),
+
+     #Team
+     "average_game_duration": ("Avg Game Duration", "min"),
+     
+}
