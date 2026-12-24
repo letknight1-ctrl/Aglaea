@@ -114,6 +114,27 @@ METRIC_META: dict[str, tuple[str,str]] = {
      #Team
      "average_game_duration": ("Avg Game Duration", "min"),
      "combined_kills_per_minute": ("Combined Kills / Min", "f2"),
+     "gold_spent_rating": ("Gold % Rating (vs 50%)", "signed_f2"),
+     "gold_spent_difference": ("Gold Spent Diff %", "signed_pct"),
+     "early_game_rating": ("Early Game Rating", "f2"),
+     "mid_late_rating": ("Mid/Late Rating", "signed_f2"),
+     "gold_diff_15": ("Gold Diff @ 15", "signed_int"),
+     "first_tower_rate": ("First Tower %", "pct"),
+     "first_to_three_towers_rate": ("First to 3 Towers %", "pct"),
+     "turret_plates_destroyed": ("Turret Plates / Game", "f1"),
+     "rift_herald_rate": ("Rift Herald %", "pct"),
+     "grub_control_rate": ("Void Grub Control %", "pct"),
+     "first_dragon_rate": ("First Dragon %", "pct"),
+     "dragon_control_rate": ("Dragon Control %", "pct"),
+     "elder_dragon_rate": ("Elder Dragon %", "pct"),
+     "first_baron_rate": ("First Baron %", "pct"),
+     "baron_control_rate": ("Baron Control %", "pct"),
+     "lane_control": ("Lane CS Control %", "pct"),
+     "jungle_control": ("Jungle CS Control %", "pct"),
+
+     
+
+
 
      
 }
