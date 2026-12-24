@@ -94,7 +94,7 @@ CHAMP_PCT_COLS = {
 
 #Formatting Types & Labels
 
-METRIC_META: dic[str, tuple[str,str]] = {
+METRIC_META: dict[str, tuple[str,str]] = {
 
     #General
     "games_played": ("Game Played", "int"),
@@ -113,5 +113,7 @@ METRIC_META: dic[str, tuple[str,str]] = {
 
      #Team
      "average_game_duration": ("Avg Game Duration", "min"),
+     "combined_kills_per_minute": ("Combined Kills / Min", "f2"),
+
      
 }
