@@ -533,3 +533,35 @@ def _parse_float(raw: str | None) -> float | None:
         return float(s)
     except ValueError:
         return None
+    
+def fmt_val(val: float | int | None, kind: str = "f2") -> str: 
+    if val is None:
+        return "N/A"
+    if kind == "int":
+        return f"{int(round(val)):,}"
+    if kind == "signed_int":
+        return f"{int(round(val)):+,}"
+    if kind == "pct":
+        return f"{val:.1f}%"
+    if kind == "signed_pct":
+        return f"{val:+.1f}%"
+    if kind == "f1":
+        return f"{val:.1f}"
+    if kind == "signed_f1":
+        return f"{val:+.1f}"
+    if kind == "f2":
+        return f"{val:.2f}"
+    if kind == "signed_f2":
+        return f"{val:+.2f}"
+    if kind == "min":
+        return f"{val:.1f} min"
+    return str(val)
+    
+    def fmt_metric(key: str, val: float | int | None) -> str:
+        _, kind = METRIC_META.get(key, (key,"f2"))
+        return fmt_val(val,kind)
+    
+    def metric_label(key: str) -> str:
+        return METRIC_META.get(key, (key.replace("_", "").title(), "f2"))[0]
+    
+    
