@@ -557,11 +557,43 @@ def fmt_val(val: float | int | None, kind: str = "f2") -> str:
         return f"{val:.1f} min"
     return str(val)
     
-    def fmt_metric(key: str, val: float | int | None) -> str:
-        _, kind = METRIC_META.get(key, (key,"f2"))
-        return fmt_val(val,kind)
-    
-    def metric_label(key: str) -> str:
-        return METRIC_META.get(key, (key.replace("_", "").title(), "f2"))[0]
-    
-    
+def fmt_metric(key: str, val: float | int | None) -> str:
+    _, kind = METRIC_META.get(key, (key, "f2"))
+    return fmt_val(val, kind)
+
+
+def metric_label(key: str) -> str:
+    return METRIC_META.get(key, (key.replace("_", " ").title(), "f2"))[0]
+
+
+def _make_table(headers: list[str], rows: list[list[str]], alignments: list[str] | None = None) -> str:
+    if not rows:
+        return "(no data)"
+
+    cols = len(headers)
+    if alignments is None:
+        alignments = ["<"] + [">"] * (cols - 1)
+
+    widths = [len(h) for h in headers]
+    for r in rows:
+        for i, cell in enumerate(r):
+            if i < len(widths):
+                widths[i] = max(widths[i], len(cell))
+
+    def fmt_row(cells: list[str]) -> str:
+        parts = []
+        for i, c in enumerate(cells):
+            al = alignments[i] if i < len(alignments) else "<"
+            parts.append(f"{c:{al}{widths[i]}}")
+        return "  ".join(parts)
+
+    sep = "  ".join("-" * w for w in widths)
+    out = [fmt_row(headers), sep]
+    for r in rows:
+        out.append(fmt_row(r))
+    return "\n".join(out)
+
+def _extract_word_tokens(text: str) -> list[str]:
+    cleaned = text.lower().replace("ø", "o")   
+    cleaned = re.sub(r"[^a-z0-9'.\-\s]", " ", cleaned)
+    return [t for t in cleaned.split() if t] 
