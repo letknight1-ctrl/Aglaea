@@ -509,3 +509,27 @@ METRIC_PATTERNS: list[tuple[str, str, str]] = [
     ("most games", "any", "games_played"),
     ("games", "any", "games_played"),
 ]
+
+#Helpers
+def _norm(text: str) -> str: 
+    s = text.lower().strip()
+    s = s.replace("ø", "o").replace("Ø", "o")
+    s = re.sub(r"[^a-z0-9\s]", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+def _norm_tight(text: str) -> str:
+    return _norm(text).replace(" ", "")
+
+def _parse_float(raw: str | None) -> float | None:
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if s == "" or s.lower() in {"nan", "null", "none", "-"}:
+        return None
+    if s.endswith("%"):
+        s = s[:-1].strip()
+    try:
+        return float(s)
+    except ValueError:
+        return None
