@@ -597,3 +597,20 @@ def _extract_word_tokens(text: str) -> list[str]:
     cleaned = text.lower().replace("ø", "o")   
     cleaned = re.sub(r"[^a-z0-9'.\-\s]", " ", cleaned)
     return [t for t in cleaned.split() if t] 
+
+# Response & Context Types
+@dataclass
+class ChatResponse:
+    text: str
+    title: str = "Aglaea Stats Answer"
+    source: list[str] = field(default_factory = list)
+    scope_used: str = ""
+    intent: str = "general"
+    accent: str = "teal"
+
+@dataclass
+class ConversationContext:
+    last_scope: str | None = None
+    last_entity_type: str | None = None  # "team" | "player" | "champ" | "region"
+    last_entity_name: str | None = None
+    last_compare_names: list[str] = field(default_factory=list)
