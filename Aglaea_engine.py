@@ -87,12 +87,12 @@ CHAMP_PCT_COLS = {
     "kill_participation",
     "death_share",
     "first_blood_rate",
-    "cs_post_15_share"
+    "cs_post_15_share",
     "damage_share",
-    "gold_share"
+    "gold_share",
 }
 
-#Formatting Types & Labels
+#Formatting Types & Labels for data
 
 METRIC_META: dict[str, tuple[str,str]] = {
 
@@ -156,9 +156,52 @@ METRIC_META: dict[str, tuple[str,str]] = {
     "ban_rate": ("Ban Rate %", "pct"),
     "pick_ban_rate": ("Presence (P+B) %", "pct"),
     "death_share": ("Death Share %", "pct"),
-     
+}
 
-
-
-     
+# Common abbreviations
+TEAM_ALIASES: dict[str, str] = {
+    "blg": "Bilibili Gaming",
+    "bilibili": "Bilibili Gaming",
+    "hle": "Hanwha Life Esports",
+    "hanwha": "Hanwha Life Esports",
+    "hanwha life": "Hanwha Life Esports",
+    "kc": "Karmine Corp",
+    "karmine": "Karmine Corp",
+    "karminecorp": "Karmine Corp",
+    "geng": "Gen.G",
+    "gen g": "Gen.G",
+    "gen": "Gen.G",
+    "gg": "Gen.G",
+    "tl": "Team Liquid",
+    "liquid": "Team Liquid",
+    "g2": "G2 Esports",
+    "tes": "Top Esports",
+    "top esports": "Top Esports",
+    "ig": "Invictus Gaming",
+    "invictus": "Invictus Gaming",
+    "dk": "Dplus Kia",
+    "dplus": "Dplus Kia",
+    "dplus kia": "Dplus Kia",
+    "damwon": "Dplus Kia",
+    "al": "Anyone's Legend",
+    "anyones legend": "Anyone's Legend",
+    "cfo": "CTBC Flying Oyster",
+    "ctbc": "CTBC Flying Oyster",
+    "flying oyster": "CTBC Flying Oyster",
+    "tsw": "Team Secret Whales",
+    "secret whales": "Team Secret Whales",
+    "mkoi": "Movistar KOI",
+    "koi": "Movistar KOI",
+    "movistar": "Movistar KOI",
+    "c9": "Cloud9",
+    "cloud 9": "Cloud9",
+    "dcg": "Deep Cross Gaming",
+    "deep cross": "Deep Cross Gaming",
+    "mvk": "MVK Esports",
+    "fur": "FURIA",
+    "los": "LØS",
+    "los grandes": "LØS",
+    "t1": "T1",
+    "skt": "T1",
+    "lyon": "LYON",
 }
