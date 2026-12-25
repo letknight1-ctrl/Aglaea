@@ -132,6 +132,30 @@ METRIC_META: dict[str, tuple[str,str]] = {
      "lane_control": ("Lane CS Control %", "pct"),
      "jungle_control": ("Jungle CS Control %", "pct"),
 
+     #Player
+     "counter_pickrate": ("Counter-Pick %", "pct"),
+     "kill_participation": ("Kill Participation %", "pct"),
+     "team_kills_share": ("Team Kill Share %", "pct"),
+     "team_deaths_share": ("Team Death Share %", "pct"),
+     "gold_diff_10": ("Gold Diff @ 10", "signed_f1"),
+    "xp_diff_10": ("XP Diff @ 10", "signed_f1"),
+    "cs_diff_10": ("CS Diff @ 10", "signed_f2"),
+    "cspm": ("CS / Min", "f2"),
+    "cs_post_15_share": ("CS Share Post-15 %", "pct"),
+    "damage_per_minute": ("Damage / Min (DPM)", "f1"),
+    "damage_share": ("Damage Share %", "pct"),
+    "team_damage_post_15_share": ("Post-15 DMG Share %", "pct"),
+    "turret_damage_per_game": ("Turret DMG / Game", "int"),
+    "average_gold_per_minute": ("Gold / Min (GPM)", "f1"),
+    "gold_share": ("Gold Share %", "pct"),
+    "neutral_objectives_stolen": ("Objectives Stolen", "int"),
+
+    #Champion 
+    "pick_rate": ("Pick Rate %", "pct"),
+    "pick_rate_role": ("Role Pick Rate %", "pct"),
+    "ban_rate": ("Ban Rate %", "pct"),
+    "pick_ban_rate": ("Presence (P+B) %", "pct"),
+    "death_share": ("Death Share %", "pct"),
      
 
 
