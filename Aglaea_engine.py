@@ -651,7 +651,7 @@ class ConversationContext:
             raw_rows = self._read_csv(path)
             rows: list[dict[str, Any]] = []
             for r in raw_rows:
-                d: dict[str, Any] = {"team" ; r["team"].strip()}
+                d: dict[str, Any] = {"team": r["team"].strip()}
                 for col, val in r.items():
                     if col == "team":
                         continue
@@ -674,7 +674,7 @@ class ConversationContext:
             raw_rows = self._read_csv(path)
             rename = {"team_kill_share": "team_kills_share"}
             rows: list[dict[str, Any]] = []
-            for r in raw_rows
+            for r in raw_rows:
                 d: dict[str, Any] = {
                     "player": r["player"].strip(),
                     "team": r["team"].strip(),
@@ -691,3 +691,54 @@ class ConversationContext:
                     d[col_clean] = num 
                 rows.append
             return rows 
+        
+        def _load_champ(self, path: Path, scale_decimals: bool, has_pos: bool) -> list[dict[str, Any]]:
+            raw_rows = self._read_csv(path)
+            rename = {
+                "pick_rate_global": "pick_rate",
+                "cs_share_post_15": "cs_post_15_share",
+                "cs_percentage_post_15": "cs_post_15_share",
+            }
+            rows: list[dict[str, Any]] = []
+            for r in raw_rows:
+                pos = r.get("pos", "ALL").strip() if has_pos else "ALL"
+                d: dict[str, Any] = {
+                    "champion": r["champion"].strip(),
+                    "pos": pos,
+                    "ban_only": pos == "-",
+                }
+                for col, val in r.items():
+                    if col in ("champion", "pos"):
+                        continue
+                    col_clean = rename.get(col.strip(), col.strip())
+                    has_pct = str(val).strip().endswith("%")
+                    num = _parse_float(val)
+                    if num is not None and col_clean in CHAMP_PCT_COLS and scale_decimals and not has_pct:
+                        num = round(num * 100.0, 2)
+                    d[col_clean] = num
+                rows.append(d)
+            return rows
+
+        def _load_all(self) -> None:
+            self.teams["worlds_combined"] = self._load_teams(self.worlds_dir / TEAM_FILES["worlds_combined"], scale_decimals=False)
+            self.teams["worlds_main"] = self._load_teams(self.worlds_dir / TEAM_FILES["worlds_main"], scale_decimals=True)
+            self.teams["worlds_play_in"] = self._load_teams(self.worlds_dir / TEAM_FILES["worlds_play_in"], scale_decimals=True)
+            self.teams["msi"] = self._load_teams(self.msi_dir / TEAM_FILES["msi"], scale_decimals=False)
+            
+            self.players["worlds_combined"] = self._load_players(self.worlds_dir / PLAYER_FILES["worlds_combined"], scale_decimals=False)
+            self.players["worlds_main"] = self._load_players(self.worlds_dir / PLAYER_FILES["worlds_main"], scale_decimals=True)
+            self.players["worlds_play_in"] = self._load_players(self.worlds_dir / PLAYER_FILES["worlds_play_in"], scale_decimals=True)
+            self.players["msi"] = self._load_players(self.msi_dir / PLAYER_FILES["msi"], scale_decimals=False)
+            
+            self.champs["worlds_combined"] = self._load_champs(self.worlds_dir / CHAMP_FILES["worlds_combined"], scale_decimals=False, has_pos=True)
+            self.champs["worlds_main"] = self._load_champs(self.worlds_dir / CHAMP_FILES["worlds_main"], scale_decimals=True, has_pos=True)
+            self.champs["worlds_play_in"] = self._load_champs(self.worlds_dir / CHAMP_FILES["worlds_play_in"], scale_decimals=True, has_pos=True)
+            self.champs["msi"] = self._load_champs(self.msi_dir / CHAMP_FILES["msi"], scale_decimals=False, has_pos=False)
+            
+            self.team_meta = self._load_logos(self.worlds_dir / "w_26_team_logos.csv")
+            
+            for sc, rows in self.teams.items():
+                self.total_games[sc] = int(round(sum((r.get("games_played") or 0) for r in rows) / 2.0))
+            
+        
+            
