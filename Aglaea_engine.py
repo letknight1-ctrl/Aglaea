@@ -762,6 +762,18 @@ class ConversationContext:
                 if canon in t_set:
                     self.team_norm_map[_norm(alias)] = canon
                     self.team_norm_map[_norm_tight(alias)] = canon
+                    
+            for name in self.all_player_names:
+                self.player_norm_map[_norm(name)] = name
+                self.player_norm_map[_norm_tight(name)] = name
+
+            for name in self.all_champ_names:
+                self.champ_norm_map[_norm(name)] = name
+                self.champ_norm_map[_norm_tight(name)] = name
+            for alias, canon in CHAMP_ALIASES.items():
+                if canon in c_set:
+                    self.champ_norm_map[_norm(alias)] = canon
+                    self.champ_norm_map[_norm_tight(alias)] = canon
                         
                         
             
