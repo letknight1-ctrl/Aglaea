@@ -614,3 +614,28 @@ class ConversationContext:
     last_entity_type: str | None = None  # "team" | "player" | "champ" | "region"
     last_entity_name: str | None = None
     last_compare_names: list[str] = field(default_factory=list)
+
+#Database Loader & Normalizer
+    class AglaeaDatabase:
+        def __init__(self, data_dir: Path) -> None:
+            self.data_dir = Path(data_dir)
+            self.msi_dir = self.data_dir / "MSI"
+            self.worlds_dir = self.data_dir / "Worlds"
+            
+            self.teams: dict[str, list[dict[str, Any]]] = {}
+            self.players: dict[str, list[dict[str, Any]]] = {}
+            self.champs: dict[str, list[dict[str, Any]]] = {}  
+            self.team_meta: dict[str, dict [str, str]] = {}
+            self.total_games: dict[str, int] = {}
+            self.loaded_files: list[str] = {}
+            
+             # Lookup indexes
+            self.all_team_names: list[str] = []
+            self.all_player_names: list[str] = []
+            self.all_champ_names: list[str] = []
+            self.team_norm_map: dict[str, str] = {}
+            self.player_norm_map: dict[str, str] = {}
+            self.champ_norm_map: dict[str, str] = {}
+            
+            self._load_all()
+            self._build_indexes()
