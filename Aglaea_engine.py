@@ -639,3 +639,55 @@ class ConversationContext:
             
             self._load_all()
             self._build_indexes()
+            
+        def _read_csv(self, path: Path) -> list[dict[str, str]]:
+            if not path.is_file():
+                raise FileNotFoundError(f"Required dataset file not found: {path}")
+            self.loaded_files.append(path.name)
+            with open(path, encoding="utf-8-sig", newline="") as fh:
+                return list(csv.DictReader(fh))
+            
+        def _load_teams(self, path: Path, scale_decimals: bool) -> list [dict[str, Any]]:
+            raw_rows = self._read_csv(path)
+            rows: list[dict[str, Any]] = []
+            for r in raw_rows:
+                d: dict[str, Any] = {"team" ; r["team"].strip()}
+                for col, val in r.items():
+                    if col == "team":
+                        continue
+                    col_clean = col.strip()
+                    has_pct = str(val).strip().endswith("&")
+                    num = _parse_float(val)
+                    if num is not None and col_clean in TEAM_PCT_COLS and scale_decimals and not has_pct:
+                        num = round(num * 100.0, 2)
+                    d[col_clean] = num
+                    
+            # Compute winrate if missing (MSI, Worlds Main, Worlds Play-In)
+                if d.get("winrate") is None and d.get("get_played"):
+                    gp = d["game_played"]
+                    wins = d.get("win") or 0
+                    d["winrate"] = round((win / gp) * 100.0, 2) if gp > 0 else 0.0
+                rows.append(d)
+            return rows
+
+        def _load_players(self, path: Path, scale_decimals: bool) -> list[dict[str, Any]]:
+            raw_rows = self._read_csv(path)
+            rename = {"team_kill_share": "team_kills_share"}
+            rows: list[dict[str, Any]] = []
+            for r in raw_rows
+                d: dict[str, Any] = {
+                    "player": r["player"].strip(),
+                    "team": r["team"].strip(),
+                    "position": r["position"].strip(),
+                }
+                for col, val in r.items():
+                    if col in ("player", "team", "position"):
+                        continue
+                    col_clean = rename.get(col.strip(), col.strip())
+                    has_pct = str(val).strip().endswith("%")
+                    num = _parse_float(val)
+                    if num is not None and col_clean in PLAYER_PCT_COLS and scale_decimals and not has_pct:
+                        num = round(num * 100.0, 2)
+                    d[col_clean] = num 
+                rows.append
+            return rows 
