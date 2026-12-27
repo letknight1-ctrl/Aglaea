@@ -774,6 +774,18 @@ class ConversationContext:
                 if canon in c_set:
                     self.champ_norm_map[_norm(alias)] = canon
                     self.champ_norm_map[_norm_tight(alias)] = canon
+                    
+            def get_region(self, team: str) -> str:
+                return self.team_meta.get(team, {}).get("region", "")
+            
+            def get_team(self, name: str, scope: str) -> dict[str, Any] | None:
+                for r in self.teams.get(scope, []):
+                    if r["team"] == name:
+                        return r
+                return None
+            
+             
+            
                         
                         
             
