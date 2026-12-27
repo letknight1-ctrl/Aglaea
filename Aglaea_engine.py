@@ -739,6 +739,31 @@ class ConversationContext:
             
             for sc, rows in self.teams.items():
                 self.total_games[sc] = int(round(sum((r.get("games_played") or 0) for r in rows) / 2.0))
+                
+        def _build_indexes(self) -> None:
+            t_set: set[str] = set ()
+            p_set: set[str] = set ()
+            c_set: set[str] = set ()
+            for r in self.teams:
+                t_set.add(r["team"])
+            for r in self.players[sc]:
+                p_set.add(r["player"])
+            for r in self.champs[sc]:
+                c_set.add(r["champion"])
+                
+            self.all_team_names = sorted(t_set)
+            self.all_player_names = sorted(p_set)
+            self.all_champ_names = sorted(c_set)
+            
+            for name in self.all_team_names:
+                self.team_norm_map[_norm(name)] = name
+                self.team_norm_map[_norm_tight(name)] = name
+            for alias, canon in TEAM_ALIASES.items():
+                if canon in t_set:
+                    self.team_norm_map[_norm(alias)] = canon
+                    self.team_norm_map[_norm_tight(alias)] = canon
+                        
+                        
             
         
             
