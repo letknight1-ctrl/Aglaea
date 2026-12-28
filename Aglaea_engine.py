@@ -820,6 +820,37 @@ class ConversationContext:
                     "worlds_champ_rows": len(self.champs["worlds_combined"]),
                     "msi_champs": len(self.champs["msi"]),
         }
+                
+#Chatbot Engine
+
+class AglaeaChatbot:
+    def __init__(self, db: AglaeaDatabase) -> None:
+        self.db = db
+        self.ctx = ConversationContext()
+        
+    def reset_context(self) -> None:
+        self.ctx = ConversationContext()
+        
+    def _detect_scope(self, q_low: str, ui_scope: str) -> tuple[str, bool]:
+        has_msi = bool(re.search(r"\bmsi\b", q_low))
+        has_worlds = bool(re.search(r"\bworlds?\b", q_low))
+        has_play_in = bool(re.search(r"\bplay[\s\-]?ins?\b", q_low))
+        has_main = bool(re.search(r"\b(main stage|main event|swiss|knockouts?|playoffs?|elimination)\b", q_low))
+        
+        if has_msi and has_worlds:
+            return "compare", True
+        if has_msi:
+            return "msi", True
+        if has_play_in:
+            return "worlds_play_in", True
+        if has_main:
+            return "worlds_main", True
+        if has_worlds:
+            return "worlds_combined", True
+        
+        if ui_scope and ui_scope != "auto":
+            return ui_scope, False
+        return "worlds_combined", False
             
              
             
