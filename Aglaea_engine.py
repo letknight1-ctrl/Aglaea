@@ -905,7 +905,36 @@ class AglaeaChatbot:
         found_players: list[tuple[int, str]] = []
         found_champs: list[tuple[int, str]] = []
         
+    def scan_map(norm_map: dict[str, str], target_lists: list[tuple[int, str]], is_player: bool = False) -> None:
+        seen_canon: set[str] = set()
         
+        for key in sorted(norm_map.keys(), key=len reverse=True):
+            if len(key) < 2:
+                continue
+            canon = norm_map[key]
+            if canon in seen_canon:
+                continue
+            if key == "on" and is_player:
+                 if re.search(r"(?<![A-Za-z0-9])ON(?![A-Za-z0-9])", q_raw):
+                     idx = q_raw.find9("ON")
+                     target_lists.append((idx, canon))
+                     seen_canon.add(canon)
+                 continue
+            if key == "al" and canon == "Anyone's Legend":
+                if not re.search(r"(?<![A-Za-z0-9])AL(?![A-Za-z0-9])", q_raw):
+                    continue
+            if key == "los" and canon == "LØS":
+                if not re.search(r"(?<![A-Za-z0-9])L[ØøOo]S(?![A-Za-z0-9])", q_raw):
+                    continue
+                if key == "top" and not is_player:
+                    continue
+                if key == "mid":
+                    continue
+                pattern = f" {key} "
+                pos = padded.find(pattern)
+                if pos != -1:
+            
+            
             
             
              
