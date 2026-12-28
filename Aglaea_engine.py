@@ -784,6 +784,43 @@ class ConversationContext:
                         return r
                 return None
             
+            def get_player_rows(self, name: str, scope: str, role: str | None = None) -> list[dict[str, Any]]:
+                rows = [r for r in self.champs.get(scope, []) if r["champion"] == name]
+                if role and scope != "msi":
+                    filtered = [r for r in rows if r["pos"] == role]
+                    if filtered:
+                        return filtered
+                return rows
+            
+            def get_roster(self, team: str, scope: str) -> list[dict[str, Any]]:
+                role_order = {"Top": 0, "Jungle": 1,  "Middle": 2, "ADC": 3, "Support": 4}
+                rows = [r for r in self.players.get(scope, []) if r ["team"] == team]
+                return sorted(rows, key=lambda r:(role_order.get(r["position"], 99), -(r.get("games_played") or 0)))
+            
+            def find_team_scopes(self, name: str) -> list[str]:
+                return [sc for sc in ("worlds_combined", "worlds_main", "worlds_play_in", "msi") if self.get_team(name,sc)]
+            
+            def find_player_scopes(self, name: str) -> list[str]:
+                return [sc for sc in ("worlds_combined", "worlds_main", "worlds_play_in", "msi") if self.get_player_rows(name, sc)]
+
+            def find_champ_scopes(self, name: str) -> list[str]:
+                return [sc for sc in ("worlds_combined", "worlds_main", "worlds_play_in", "msi") if self.get_champ_rows(name, sc)]
+            
+            def dataset_stats(self) -> dict[str, int]:
+                return {
+                    "files_loaded": len(self.loaded_files),
+                    "worlds_games": self.total_games["worlds_combined"],
+                    "worlds_main_games": self.total_games["worlds_main"],
+                    "worlds_play_in_games": self.total_games["worlds_play_in"],
+                    "msi_games": self.total_games["msi"],
+                    "worlds_teams": len(self.teams["worlds_combined"]),
+                    "msi_teams": len(self.teams["msi"]),
+                    "worlds_players": len(self.players["worlds_combined"]),
+                    "msi_players": len(self.players["msi"]),
+                    "worlds_champ_rows": len(self.champs["worlds_combined"]),
+                    "msi_champs": len(self.champs["msi"]),
+        }
+            
              
             
                         
