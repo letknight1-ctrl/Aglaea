@@ -881,6 +881,31 @@ class AglaeaChatbot:
         if m2:
             return int(m2.group(1))
         return None
+    
+    def _detect_direction(self, q_low: str) -> bool:
+        asc_words = r"\b(lowest|worst|fewest|shortest|fastest|least|bottom|smallest|weakest|died the least|lowest deaths)\b"
+        if re.search(asc_words, q_low):
+            return False
+        return True
+    
+    def _detect_metric(self, q_low: str) -> tuple[str | None, str | None]:
+        for phrase in sorted((p[0] for p in METRIC_PATTERNS), key=len, reverse=True):
+            if re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", q_low):
+                for p, dom, key in METRIC_PATTERNS:
+                    if p == phrase:
+                        return dom, key
+        return None, None
+    
+    def _extract_entities(self, q_raw: str) -> tuple[list[str], list[str], list[str]]:
+        q_norm = _norm(q_raw)
+        padded = f" {q_norm} "
+        
+        risky_short = {"on", "all", "top", "mid", "low", "min", "max", "win", "ban", "gg", "al", "los", "c9", "t1", "ig", "dk", "tl", "g2", "kc"}
+        found_teams: list[tuple[int, str]] = []
+        found_players: list[tuple[int, str]] = []
+        found_champs: list[tuple[int, str]] = []
+        
+        
             
             
              
