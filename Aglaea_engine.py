@@ -851,6 +851,37 @@ class AglaeaChatbot:
         if ui_scope and ui_scope != "auto":
             return ui_scope, False
         return "worlds_combined", False
+    
+    def _detect_role(self, q_low: str) -> str | None:
+        for alias in sorted(ROLE_ALIASES.keys(), key=len, reverse=True):
+            if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", q_low):
+                return ROLE_ALIASES[alias]
+        return None
+    
+    def _detect_region(self, q_low: str) -> str | None:
+        for reg in REGIONS:
+            if re.search(rf"(?<![a-z0-9]){reg.lower()}(?![a-z0-9])", q_low):
+                return reg
+        return None
+    
+    def _detect_limit(self, q_low: str, default: int = 5) -> int:
+        m = re.search(r"\b(?:top|bottom|best|worst|first|last)\s+(\d{1,2})\b", q_low)
+        if m:
+            return max(1, min(25, int(m.group(1))))
+        m2 = re.search(r"\b(\d{1,2})\s+(?:teams|players|champions|champs)\b", q_low)
+        if m2:
+            return max(1, min(25, int(m2.group(1))))
+        return default
+    
+    def _detect_min_games(self, q_low: str) -> int | None:
+        m = re.search(r"\b(?:min|minimum|at least)\s+(\d{1,2})\s*games?\b", q_low)
+        if m:
+            return int(m.group(1))
+        m2 = re.search(r"\b(\d{1,2})\+\s*games?\b", q_low)
+        if m2:
+            return int(m2.group(1))
+        return None
+            
             
              
             
